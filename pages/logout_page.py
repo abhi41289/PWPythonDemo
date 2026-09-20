@@ -1,49 +1,29 @@
 # logout_page.py
-# =====================
-# This class represents the "Logout Page" of the application.
-# It follows the Page Object Model (POM) design pattern
-# to separate page locators and actions from the test logic.
+"""Page Object Model class for the Logout Page."""
 
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 
 
 class LogoutPage:
     """Page Object Model class for the Logout Page."""
 
     def __init__(self, page: Page):
-        """
-        Constructor that initializes the Playwright Page instance
-        and defines all locators used on the Logout Page.
-        """
         self.page = page
 
         # ===== Locators =====
-        # Button used to return to the home page after successful logout
-        self.btn_continue = page.locator('.btn.btn-primary')
+        self.lbl_logout_heading: Locator = page.locator('#content h1:has-text("Account Logout")')
+        self.btn_continue: Locator = page.locator('a.btn.btn-primary:has-text("Continue")')
 
     # ===== Action Methods =====
 
     def click_continue(self):
-        """
-        Click the 'Continue' button after logging out.
-        This typically redirects the user back to the Home Page.
-        """
-        try:
-            self.btn_continue.click()
-        except Exception as e:
-            print(f" Exception while clicking 'Continue' button: {e}")
-            raise
+        """Click the 'Continue' button after logging out, redirecting to Home."""
+        self.btn_continue.click()
 
-    def get_continue_button(self):
-        """
-        Return the Continue button locator.
-        Useful for checking its visibility or state in test assertions.
+    def get_continue_button(self) -> Locator:
+        """Return the Continue button locator."""
+        return self.btn_continue
 
-        Example:
-            expect(logout_page.get_continue_button()).to_be_visible()
-        """
-        try:
-            return self.btn_continue
-        except Exception as e:
-            print(f" Exception while fetching 'Continue' button locator: {e}")
-            return None
+    def get_logout_heading(self) -> Locator:
+        """Return the Logout confirmation heading locator."""
+        return self.lbl_logout_heading

@@ -1,93 +1,52 @@
 # search_results_page.py
-from typing import Optional
+"""Page Object Model class for the Search Results Page."""
 
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 
-from pages.product_page import ProductPage  # Adjust import path based on your project structure
+from pages.product_page import ProductPage
 
 
 class SearchResultsPage:
-    """
-    Page Object Model class for the Search Results Page.
-    This class contains locators and methods to interact with and verify
-    products displayed after performing a search.
-    """
+    """Page Object Model class for the Search Results Page."""
 
     def __init__(self, page: Page):
         self.page = page
 
         # ===== Locators =====
-        # Header that appears on the search results page
-        self.search_page_header = page.locator("#content h1", has_text="Search -")
-
-        # List of all product links shown in the search results
-        self.search_products = page.locator("h4 > a")
+        self.search_page_header: Locator = page.locator("#content h1")
+        self.search_products: Locator = page.locator(".product-layout h4 a, .product-thumb h4 a")
+        self.txt_no_results: Locator = page.locator("#content p:has-text('There is no product that matches')")
 
     # ===== Page Header =====
 
-    def get_search_results_page_header(self):
-        """
-        Returns the header element of the search results page, if it exists.
-        Useful for verifying that the user is on the correct page.
-        """
-        try:
-            return self.search_page_header
-        except Exception as e:
-            print(f"Error fetching search results page header: {e}")
-            return None
+    def get_search_results_page_header(self) -> Locator:
+        """Return header locator of the search results page."""
+        return self.search_page_header
 
     # ===== Product Verification =====
 
-    def is_product_exist(self, product_name: str):
-        """
-        Checks whether a specific product is displayed on the search results page.
+    def get_product_locator_by_name(self, product_name: str) -> Locator:
+        """Return the locator for a product title link matching product_name."""
+        return self.page.locator(".product-layout h4 a, .product-thumb h4 a", has_text=product_name)
 
-        :param product_name: Name of the product to search for
-        :return: Product element if it exists, otherwise None
-        """
-        try:
-            count = self.search_products.count()
-            for i in range(count):
-                product = self.search_products.nth(i)
-                title = product.text_content()
-                if title and title.strip() == product_name:
-                    return product
-        except Exception as e:
-            print(f"Error while checking product existence: {e}")
-        return None
+    def is_product_exist(self, product_name: str) -> bool:
+        """Check whether a specific product is displayed in search results."""
+        product = self.get_product_locator_by_name(product_name)
+        return product.count() > 0
 
     # ===== Product Selection =====
 
-    def select_product(self, product_name: str) -> Optional[ProductPage]:
-        """
-        Selects a product from the search results by its name and navigates to the Product Page.
+    def select_product(self, product_name: str) -> ProductPage:
+        """Select product by name and navigate to ProductPage."""
+        self.get_product_locator_by_name(product_name).first.click()
+        return ProductPage(self.page)
 
-        :param product_name: Name of the product to select
-        :return: Instance of ProductPage if the product is found, otherwise None
-        """
-        try:
-            count = self.search_products.count()
-            for i in range(count):
-                product = self.search_products.nth(i)
-                title = product.text_content()
-                if title and title.strip() == product_name:
-                    product.click()
-                    return ProductPage(self.page)
-            print(f"Product not found: {product_name}")
-        except Exception as e:
-            print(f"Error while selecting product: {e}")
-        return None
+    # ===== Product Count & Status =====
 
-    # ===== Product Count =====
+    def get_product_count(self) -> int:
+        """Return total count of products found in search results."""
+        return self.search_products.count()
 
-    def get_product_count(self):
-        """
-        Returns the products found in the search results.
-
-        :return: All the products found
-        """
-        try:
-            return self.search_products
-        except Exception as e:
-            print(f"Error while getting product count: {e}")
-            return None
+    def get_no_results_message(self) -> Locator:
+        """Return locator for the empty search results message."""
+        return self.txt_no_results

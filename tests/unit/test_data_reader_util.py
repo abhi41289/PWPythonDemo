@@ -1,4 +1,4 @@
-"""Unit tests for local fixture readers; no browser or storefront is required."""
+"""Unit tests for local fixture readers; no browser or remote service is required."""
 
 import json
 import tempfile
@@ -34,3 +34,7 @@ class DataReaderTests(unittest.TestCase):
 
         with self.assertRaises(DataReadError):
             read_json_data(str(fixture))
+
+    def test_missing_file_raises_data_read_error(self):
+        with self.assertRaises(DataReadError):
+            read_json_data(str(self.fixture_dir / "non_existent.json"))

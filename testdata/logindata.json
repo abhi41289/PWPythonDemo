@@ -1,8 +1,8 @@
 [
   {
     "testName": "Valid login",
-    "email": "pavanol@abc.com",
-    "password": "test@123",
+    "email": "test_automation_abhishek@gmail.com",
+    "password": "Test@1234",
     "expected": "success"
   },
   {

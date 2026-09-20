@@ -1,13 +1,21 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+pythonpath = ["."]
+addopts = "-ra --html=reports/report.html --self-contained-html --alluredir=reports/allure-results"
 markers = [
-    "e2e: browser test that requires BASE_URL and installed Playwright browsers",
+    "ui: browser-driven user interface tests",
+    "e2e: end-to-end full user journey tests",
+    "api: REST API tests using Playwright APIRequestContext",
+    "smoke: quick critical-path sanity checks",
+    "regression: complete feature and regression verification",
+    "datadriven: data-driven parameterized tests",
+    "contract: API schema and contract validation tests",
+    "unit: fast isolated tests without browser or network",
 ]
 
 [tool.ruff]
 target-version = "py39"
-line-length = 100
+line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]

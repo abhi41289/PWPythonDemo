@@ -1,9 +1,15 @@
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 playwright-report/
 test-results/
+reports/
+allure-results/
+allure-report/
 *.zip
 .env
+desktop.ini
+*.log

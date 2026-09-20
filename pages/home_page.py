@@ -1,68 +1,53 @@
-from playwright.sync_api import Page
+# home_page.py
+"""Page Object Model class for the Home / Landing Page."""
+
+from playwright.sync_api import Locator, Page
+
+from pages.search_results_page import SearchResultsPage
 
 
 class HomePage:
-    """Page Object Model class for the 'Home' page."""
+    """Page Object Model class for the Storefront Home Page."""
 
     def __init__(self, page: Page):
-        """
-        Constructor to initialize the Playwright page object
-        and define all necessary locators.
-        """
         self.page = page
 
         # ===== Locators =====
-        # Using Playwright's 'locator' method to identify UI elements
-        self.lnk_my_account = page.locator('span:has-text("My Account")')
-        self.lnk_register = page.locator('a:has-text("Register")')
-        self.lnk_login = page.locator('a:has-text("Login")')
-        self.txt_search_box = page.locator('input[placeholder="Search"]')
-        self.btn_search = page.locator('#search button[type="button"]')
+        self.lnk_my_account: Locator = page.locator('a[title="My Account"], span:has-text("My Account")')
+        self.lnk_register: Locator = page.locator('ul.dropdown-menu a:has-text("Register")')
+        self.lnk_login: Locator = page.locator('ul.dropdown-menu a:has-text("Login")')
+        self.txt_search_box: Locator = page.locator('input[name="search"]')
+        self.btn_search: Locator = page.locator('#search button[type="button"]')
+        self.lbl_logo: Locator = page.locator('#logo a')
 
     # ===== Action Methods =====
-    # Each method represents a user interaction on the page
 
     def get_home_page_title(self) -> str:
         """Return the title of the Home Page."""
-        title = self.page.title()
-        return title
+        return self.page.title()
 
     def click_my_account(self):
-        """Click on the 'My Account' link."""
-        try:
-            self.lnk_my_account.click()
-        except Exception as e:
-            print(f" Exception while clicking 'My Account': {e}")
-            raise
+        """Click on the 'My Account' dropdown toggle."""
+        self.lnk_my_account.first.click()
 
     def click_register(self):
-        """Click on the 'Register' link under My Account."""
-        try:
-            self.lnk_register.click()
-        except Exception as e:
-            print(f" Exception while clicking 'Register': {e}")
-            raise
+        """Click on the 'Register' link under My Account dropdown."""
+        self.lnk_register.click()
 
     def click_login(self):
-        """Click on the 'Login' link under My Account."""
-        try:
-            self.lnk_login.click()
-        except Exception as e:
-            print(f" Exception while clicking 'Login': {e}")
-            raise
+        """Click on the 'Login' link under My Account dropdown."""
+        self.lnk_login.click()
 
     def enter_product_name(self, product_name: str):
         """Enter the product name into the search input box."""
-        try:
-            self.txt_search_box.fill(product_name)
-        except Exception as e:
-            print(f" Exception while entering product name '{product_name}': {e}")
-            raise
+        self.txt_search_box.fill(product_name)
 
-    def click_search(self):
-        """Click on the search button to initiate the product search."""
-        try:
-            self.btn_search.click()
-        except Exception as e:
-            print(f" Exception while clicking 'Search' button: {e}")
-            raise
+    def click_search(self) -> SearchResultsPage:
+        """Click on the search button and return the SearchResultsPage."""
+        self.btn_search.click()
+        return SearchResultsPage(self.page)
+
+    def search_for_product(self, product_name: str) -> SearchResultsPage:
+        """Convenience method to search for a product and navigate to results."""
+        self.enter_product_name(product_name)
+        return self.click_search()
