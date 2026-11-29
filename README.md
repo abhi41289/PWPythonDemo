@@ -7,7 +7,7 @@
 
 > **Architected by Abhishek Raj P**  
 > *Senior SDET | Test Automation Architect | Quality Engineering*  
-> *Hyderabad, India* • [LinkedIn](https://linkedin.com) • [GitHub](https://github.com/abhi41289)
+> *Hyderabad, India* • [LinkedIn](https://www.linkedin.com/in/abhishek-raj-p-96032959/) • [GitHub](https://github.com/abhi41289)
 
 ---
 
@@ -15,7 +15,7 @@
 
 This repository demonstrates a production-grade, hybrid **Web UI and REST API Test Automation Framework** built with **Python, Playwright, and Pytest**. 
 
-Designed to reflect 10+ years of quality engineering experience in enterprise and fintech ecosystems, this architecture emphasizes:
+Designed to reflect 12 years of quality engineering experience in enterprise and fintech ecosystems, this architecture emphasizes:
 - **Zero Flakiness Engineering**: Complete elimination of arbitrary waits (`time.sleep`) in favor of Playwright's native event-loop auto-waiting and web-first assertions.
 - **Layered Architecture & Separation of Concerns**: Strict boundary separation between Page Objects (`pages/`), API Service Clients (`api/`), centralized Fixture & Triage Harness (`tests/conftest.py`), and Data Utilities (`utilities/`).
 - **Shift-Left API Contract Validation**: High-speed API test suite with JSON Schema contract verification, session authentication token management, and complete CRUD validation.
@@ -255,9 +255,9 @@ The framework is configured with a modern **GitHub Actions Quality Gate** (`.git
 
 ---
 
-## 8. Senior SDET Interview Talking Points
+## 8. Design FAQ
 
-| Topic | Technical Defense & Architectural Rationale |
+| Question | Design rationale |
 | :--- | :--- |
 | **Why Playwright over Selenium / Cypress?** | Playwright operates directly via the Chrome DevTools / browser debugging protocol, eliminating WebDriver HTTP latency. It provides native multi-tab, multi-origin, iframe, and shadow DOM support out of the box, with built-in request interception and unified UI + API contexts in a single runtime. |
 | **How is flakiness prevented?** | We enforce Playwright's web-first assertions (`expect(locator).to_be_visible()`) and auto-waiting instead of arbitrary delays (`time.sleep`). Selectors are anchored to user-facing roles and stable attributes rather than brittle XPath indices. |
